@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orca K2001N Launcher</string>
+    <string name="media_listener_service_label">Orca Kontrol Media</string>
+
+    <!-- Speedometer / GPS -->
+    <string name="unit_kmh">km/jam</string>
+    <string name="gps_status_searching">Mencari sinyal GPS…</string>
+    <string name="gps_status_active">GPS Aktif</string>
+    <string name="gps_status_active_accuracy">GPS Aktif (±%1$dm)</string>
+    <string name="gps_status_disabled">GPS Nonaktif • Ketuk untuk aktifkan</string>
+    <string name="gps_status_permission_needed">Izin GPS belum aktif • Ketuk untuk izinkan</string>
+    <string name="gps_status_unavailable">Sensor GPS tidak tersedia</string>
+
+    <!-- Media Widget -->
+    <string name="media_widget_label">PEMUTAR MEDIA</string>
+    <string name="media_default_title">Pemutar Media</string>
+    <string name="media_no_active_title">Tidak Ada Media Aktif</string>
+    <string name="media_no_active_subtitle">Putar musik dari aplikasi favorit Anda</string>
+    <string name="media_fallback_subtitle">Mode tombol media • Ketuk untuk aktifkan judul lagu</string>
+    <string name="media_enable_access_btn">Aktifkan Info</string>
+    <string name="media_settings_unavailable">Pengaturan Akses Notifikasi tidak tersedia di sistem ini</string>
+    <string name="cd_previous">Lagu sebelumnya</string>
+    <string name="cd_play_pause">Putar atau jeda</string>
+    <string name="cd_next">Lagu berikutnya</string>
+
+    <!-- Quick Dock -->
+    <string name="quick_dock_title">PINTASAN CEPAT</string>
+    <string name="quick_dock_hint">Tekan lama untuk ubah aplikasi</string>
+    <string name="dock_empty_slot">Pilih App</string>
+    <string name="dock_slot_title">Pilih Aplikasi untuk Slot %1$d</string>
+    <string name="dock_clear_slot">Kosongkan Slot Ini</string>
+    <string name="dock_app_not_found">Aplikasi tidak ditemukan. Pilih ulang pintasan.</string>
+    <string name="dock_app_pinned">%1$s dipasang di Slot %2$d</string>
+    <string name="dock_slot_cleared">Slot %1$d dikosongkan</string>
+
+    <!-- App Drawer -->
+    <string name="btn_all_apps">SEMUA APLIKASI</string>
+    <string name="drawer_title">Semua Aplikasi</string>
+    <string name="drawer_app_count">%1$d aplikasi</string>
+    <string name="drawer_close">Tutup</string>
+    <string name="drawer_loading">Memuat daftar aplikasi…</string>
+    <string name="drawer_pin_dialog_title">Pasang \"%1$s\" ke Quick Dock</string>
+    <string name="drawer_pin_slot_option">Slot %1$d (%2$s)</string>
+    <string name="drawer_slot_empty_label">Kosong</string>
+    <string name="cancel">Batal</string>
+</resources>
