@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratinjau UI 1024×600 — Orca K2001N Launcher (Apple CarPlay Style)</title>
+  <style>
+    :root {
+      /* Warna persis dari app/src/main/res/values/colors.xml */
+      --bg-root: #121212;
+      --bg-surface: #1C1C1E;
+      --bg-surface-elevated: #252529;
+      --bg-surface-pressed: #303238;
+      --bg-drawer-overlay: rgba(18, 18, 18, 0.96);
+
+      --accent-cyan: #00E5FF;
+      --accent-cyan-dark: #00B8D4;
+      --accent-cyan-subtle: rgba(0, 229, 255, 0.13);
+      --accent-cyan-border: rgba(0, 229, 255, 0.33);
+
+      /* Gradien Ikon Apple / iOS */
+      --grad-radio: linear-gradient(135deg, #FF7A2F, #FF2D55);
+      --grad-dsp: linear-gradient(135deg, #5B6B82, #2B3442);
+      --grad-phone: linear-gradient(135deg, #5EF277, #20C445);
+      --grad-files: linear-gradient(135deg, #4DC3FF, #007AFF);
+      --grad-music: linear-gradient(135deg, #FF4D6D, #FA233B);
+      --grad-wifi: linear-gradient(135deg, #38B6FF, #007AFF);
+      --grad-bt: linear-gradient(135deg, #2D8CFF, #0055D4);
+      --grad-settings: linear-gradient(135deg, #7A7A80, #48484D);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0BEC5;
+      --text-muted: #78909C;
+      --text-on-accent: #0A1416;
+
+      --stroke-subtle: #2E2E34;
+      --status-active: #00E676;
+      --status-warning: #FFB300;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #090A0D;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Roboto', 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 12px;
+    }
+
+    /* Bar Simulator (hanya di browser laptop, bukan bagian dari APK) */
+    .preview-toolbar {
+      width: 1024px;
+      max-width: 100%;
+      background: #16181D;
+      border: 1px solid #2A2E38;
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .resolution-tag {
+      background: var(--accent-cyan-subtle);
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: #232730;
+      color: var(--text-primary);
+      border: 1px solid #343A46;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: #2D323E;
+      border-color: var(--accent-cyan);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-cyan-subtle);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .ctrl-slider {
+      width: 105px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    /* Bingkai Head Unit K2001N_NWD (Tepat 1024x600px = 1:1 mdpi) */
+    .headunit-bezel {
+      padding: 12px;
+      background: linear-gradient(145deg, #1E2026, #0E1014);
+      border-radius: 20px;
+      border: 1px solid #2D313B;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .screen-1024x600 {
+      position: relative;
+      width: 1024px;
+      height: 600px;
+      background: var(--bg-root);
+      overflow: hidden;
+      border-radius: 6px;
+      outline: 1px solid #24262C;
+    }
+
+    /* ==================== activity_main.xml ==================== */
+    .root-vertical {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 12px 14px;
+    }
+
+    /* TOP QUICK CONNECTIVITY BAR (44dp) */
+    .top-quick-bar {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .top-brand {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .top-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--grad-wifi);
+    }
+
+    .top-brand-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+    }
+
+    .top-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top-quick {
+      height: 42px;
+      min-width: 104px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 12px;
+      padding: 0 14px 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+
+    .btn-top-quick:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .btn-top-quick:active {
+      transform: scale(0.97);
+    }
+
+    .ios-mini-squircle {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px; /* ~25% squircle */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ios-mini-squircle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* MAIN DASHBOARD (40% Kiri / 60% Kanan) */
+    .layout-dashboard {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* KOLOM KIRI (40%) */
+    .col-left {
+      width: 40%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-right: 10px;
+    }
+
+    .card-clock {
+      flex: 52 1 0;
+      margin-bottom: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clock-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .tv-clock-time {
+      font-size: 70px;
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tv-clock-seconds {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--accent-cyan);
+      margin-left: 6px;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-divider {
+      width: 52px;
+      height: 3px;
+      background: var(--accent-cyan);
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-radius: 2px;
+    }
+
+    .tv-date-indonesian {
+      width: 100%;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .card-speedometer {
+      flex: 48 1 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-cyan-border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .card-speedometer:active {
+      background: var(--bg-surface-pressed);
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .tv-speed-value {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--accent-cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tv-speed-unit {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-speed-track {
+      width: 100%;
+      height: 8px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      background: var(--bg-surface-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-speed-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      border-radius: 4px;
+      transition: width 0.2s ease-out;
+    }
+
+    .gps-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 20px;
+      padding: 5px 12px;
+      max-width: 100%;
+    }
+
+    .gps-status-badge svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .tv-gps-status {
+      font-size: 12px;
+      color: var(--status-active);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* KOLOM KANAN (60%) */
+    .col-right {
+      width: 60%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-left: 4px;
+    }
+
+    /* Widget Media Gaya Apple Music / CarPlay */
+    .card-media {
+      flex: 42 1 0;
+      margin-bottom: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .media-squircle-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--grad-music);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .media-squircle-badge svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .section-label {
+      flex: 1;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    .media-access-badge {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .media-info {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .tv-track-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .tv-track-artist {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-controls {
+      flex: 1;
+      min-height: 52px;
+      margin-top: 10px;
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .btn-media {
+      flex: 1;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.08s;
+    }
+
+    .btn-media:hover {
+      background: var(--bg-surface-pressed);
+    }
+
+    .btn-media:active {
+      transform: scale(0.97);
+    }
+
+    .btn-media-play {
+      flex: 1.35;
+      background: var(--accent-cyan);
+      border: none;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.08s;
+    }
+
+    .btn-media-play:hover {
+      background: #26EAFF;
+    }
+
+    .btn-media-play:active {
+      background: var(--accent-cyan-dark);
+      transform: scale(0.97);
+    }
+
+    .btn-media svg,
+    .btn-media-play svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Bagian Bawah: Quick Dock (4 Squircle Apple) + CarPlay App Drawer */
+    .card-dock {
+      flex: 58 1 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dock-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dock-row {
+      flex: 1;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    .dock-slot {
+      flex: 1;
+      height: 100%;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+
+    .dock-slot:hover {
+      background: var(--bg-surface-pressed);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .dock-slot:active {
+      transform: scale(0.97);
+    }
+
+    /* Squircle Apple iOS (~24% corner radius = 14px pada 56x56) */
+    .ios-squircle-56 {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .ios-squircle-56 svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .ios-squircle-56.raw-mode {
+      border-radius: 0;
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .dock-label {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-app-drawer {
+      width: 100%;
+      height: 52px;
+      flex-shrink: 0;
+      background: var(--accent-cyan-subtle);
+      border: 1.5px solid var(--accent-cyan);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.08s;
+    }
+
+    .btn-app-drawer:hover {
+      background: rgba(0, 229, 255, 0.22);
+    }
+
+    .btn-app-drawer:active {
+      transform: scale(0.99);
+    }
+
+    .btn-app-drawer svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .btn-app-drawer span {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    /* ==================== OVERLAY APP DRAWER ==================== */
+    .overlay-drawer {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-drawer-overlay);
+      padding: 14px 18px;
+      display: none;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .overlay-drawer.open {
+      display: flex;
+    }
+
+    .drawer-top-bar {
+      display: flex;
+      align-items: center;
+      padding-bottom: 10px;
+    }
+
+    .drawer-top-bar svg.icon-carplay {
+      width: 26px;
+      height: 26px;
+      margin-right: 10px;
+    }
+
+    .drawer-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .drawer-count {
+      margin-left: 12px;
+      flex: 1;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .btn-toggle-squircle {
+      height: 42px;
+      margin-right: 10px;
+      padding: 0 14px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 20px;
+      color: var(--accent-cyan);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-toggle-squircle:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-close-drawer {
+      height: 42px;
+      padding: 0 16px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-close-drawer:hover {
+      background: var(--bg-surface-pressed);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .btn-close-drawer svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--stroke-subtle);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .drawer-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-content: start;
+      padding-bottom: 12px;
+    }
+
+    .drawer-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .drawer-grid::-webkit-scrollbar-thumb {
+      background: #3A3D45;
+      border-radius: 3px;
+    }
+
+    .drawer-item {
+      min-height: 118px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .drawer-item:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .drawer-item-name {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* ==================== DIALOG APP PICKER ==================== */
+    .dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .dialog-backdrop.open {
+      display: flex;
+    }
+
+    .dialog-box {
+      width: 520px;
+      max-height: 480px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--stroke-subtle);
+      margin-bottom: 8px;
+    }
+
+    .dialog-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-clear-slot {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--status-warning);
+      cursor: pointer;
+    }
+
+    .picker-list {
+      height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .picker-item {
+      min-height: 58px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .picker-item:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--accent-cyan-border);
+    }
+
+    .picker-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .picker-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .picker-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .picker-pkg {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: none;
+      color: var(--accent-cyan);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    .android-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: rgba(37, 37, 41, 0.96);
+      border: 1px solid var(--accent-cyan-border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+      white-space: nowrap;
+    }
+
+    .android-toast.show {
+      opacity: 1;
+    }
+
+    .preview-footnote {
+      width: 1024px;
+      max-width: 100%;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toolbar Simulator Browser -->
+  <div class="preview-toolbar">
+    <div class="toolbar-title">
+      <span>Orca K2001N Launcher — Gaya Apple CarPlay</span>
+      <span class="resolution-tag">1024 × 600 Landscape</span>
+    </div>
+    <div class="toolbar-controls">
+      <div class="ctrl-group">
+        <label for="speedSlider">GPS:</label>
+        <input id="speedSlider" class="ctrl-slider" type="range" min="0" max="160" value="68" />
+        <span id="speedSliderVal">68 km/jam</span>
+      </div>
+      <button id="toggleMediaMode" class="ctrl-btn active" type="button">Media: Sesi Aktif</button>
+      <button id="toggleDrawerBtn" class="ctrl-btn" type="button">Buka App Drawer</button>
+    </div>
+  </div>
+
+  <!-- Layar Head Unit Tepat 1024x600px -->
+  <div class="headunit-bezel">
+    <div class="screen-1024x600">
+      <div class="root-vertical">
+
+        <!-- ==================== TOP QUICK CONNECTIVITY BAR ==================== -->
+        <div class="top-quick-bar">
+          <div class="top-brand">
+            <span class="top-brand-dot"></span>
+            <span class="top-brand-text">ORCA K2001N</span>
+          </div>
+
+          <div class="top-quick-actions">
+            <!-- Wi-Fi (Settings.ACTION_WIFI_SETTINGS) -->
+            <button id="btnQuickWifi" class="btn-top-quick" type="button">
+              <span class="ios-mini-squircle" style="background: var(--grad-wifi);">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M2.8,9.2C7.8,4.6 16.2,4.6 21.2,9.2"/>
+                  <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M6.2,12.8C9.4,9.8 14.6,9.8 17.8,12.8"/>
+                  <path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M9.5,16.1C10.9,14.8 13.1,14.8 14.5,16.1"/>
+                  <circle cx="12" cy="19.6" r="1.4" fill="#FFFFFF"/>
+                </svg>
+              </span>
+              <span>Wi-Fi</span>
+            </button>
+
+            <!-- Bluetooth (Settings.ACTION_BLUETOOTH_SETTINGS) -->
+            <button id="btnQuickBluetooth" class="btn-top-quick" type="button">
+              <span class="ios-mini-squircle" style="background: var(--grad-bt);">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M6.8,7.2L17.2,16.5L12,20.8V3.2L17.2,7.5L6.8,16.8"/>
+                </svg>
+              </span>
+              <span>Bluetooth</span>
+            </button>
+
+            <!-- Pengaturan Sistem (Settings.ACTION_SETTINGS) -->
+            <button id="btnQuickSettings" class="btn-top-quick" type="button">
+              <span class="ios-mini-squircle" style="background: var(--grad-settings);">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#FFFFFF" d="M19.43,12.98c0.04,-0.32 0.07,-0.64 0.07,-0.98s-0.03,-0.66 -0.07,-0.98l2.11,-1.65c0.19,-0.15 0.24,-0.42 0.12,-0.64l-2,-3.46c-0.12,-0.22 -0.39,-0.3 -0.61,-0.22l-2.49,1c-0.52,-0.4 -1.08,-0.73 -1.69,-0.98l-0.38,-2.65C14.46,2.18 14.25,2 14,2h-4c-0.25,0 -0.46,0.18 -0.49,0.42l-0.38,2.65c-0.61,0.25 -1.17,0.59 -1.69,0.98l-2.49,-1c-0.23,-0.09 -0.49,0 -0.61,0.22l-2,3.46c-0.13,0.22 -0.07,0.49 0.12,0.64l2.11,1.65c-0.04,0.32 -0.07,0.65 -0.07,0.98s0.03,0.66 0.07,0.98l-2.11,1.65c-0.19,0.15 -0.24,0.42 -0.12,0.64l2,3.46c0.12,0.22 0.39,0.3 0.61,0.22l2.49,-1c0.52,0.4 1.08,0.73 1.69,0.98l0.38,2.65c0.03,0.24 0.24,0.42 0.49,0.42h4c0.25,0 0.46,-0.18 0.49,-0.42l0.38,-2.65c0.61,-0.25 1.17,-0.59 1.69,-0.98l2.49,1c0.23,0.09 0.49,0 0.61,-0.22l2,-3.46c0.12,-0.22 0.07,-0.49 -0.12,-0.64l-2.11,-1.65zM12,15.5c-1.93,0 -3.5,-1.57 -3.5,-3.5s1.57,-3.5 3.5,-3.5 3.5,1.57 3.5,3.5 -1.57,3.5 -3.5,3.5z"/>
+                </svg>
+              </span>
+              <span>Pengaturan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== MAIN DASHBOARD (40% KIRI / 60% KANAN) ==================== -->
+        <div class="layout-dashboard">
+
+          <!-- KOLOM KIRI (40%) -->
+          <div class="col-left">
+            <div class="card-clock">
+              <div class="clock-row">
+                <div id="tvClockTime" class="tv-clock-time">03:15</div>
+                <div id="tvClockSeconds" class="tv-clock-seconds">:08</div>
+              </div>
+              <div class="clock-divider"></div>
+              <div id="tvDateIndonesian" class="tv-date-indonesian">Rabu, 23 Desember 2026</div>
+            </div>
+
+            <div id="cardSpeedometer" class="card-speedometer" title="Klik untuk ganti status GPS">
+              <div class="speed-row">
+                <div id="tvSpeedValue" class="tv-speed-value">68</div>
+                <div class="tv-speed-unit">km/jam</div>
+              </div>
+              <div class="progress-speed-track">
+                <div id="progressSpeedFill" class="progress-speed-fill" style="width: 42.5%;"></div>
+              </div>
+              <div class="gps-status-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#00E5FF" d="M12,8c-2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4 -1.79,-4 -4,-4zM20.94,11c-0.46,-4.17 -3.77,-7.48 -7.94,-7.94V1h-2v2.06C6.83,3.52 3.52,6.83 3.06,11H1v2h2.06c0.46,4.17 3.77,7.48 7.94,7.94V23h2v-2.06c4.17,-0.46 7.48,-3.77 7.94,-7.94H23v-2h-2.06zM12,19c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z"/>
+                </svg>
+                <span id="tvGpsStatus" class="tv-gps-status">GPS Aktif (±4m)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN (60%) -->
+          <div class="col-right">
+
+            <!-- Widget Kontrol Musik Gaya Apple Music / CarPlay -->
+            <div class="card-media">
+              <div class="media-header">
+                <span class="media-squircle-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FFFFFF" d="M18,3.8L9,5.7c-0.55,0.12 -0.95,0.61 -0.95,1.17v8.76c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V9.85l7.5,-1.58v5.56c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V4.95c0,-0.74 -0.68,-1.3 -1.45,-1.15z"/>
+                  </svg>
+                </span>
+                <span class="section-label">PEMUTAR MEDIA</span>
+                <button id="tvMediaAccessBadge" class="media-access-badge" type="button" style="display: none;">
+                  Aktifkan Info
+                </button>
+              </div>
+
+              <div class="media-info">
+                <div id="tvTrackTitle" class="tv-track-title">Separuh Nafas — Dewa 19</div>
+                <div id="tvTrackArtist" class="tv-track-artist">Dewa 19 • Spotify</div>
+              </div>
+
+              <div class="media-controls">
+                <button id="btnMediaPrev" class="btn-media" type="button" aria-label="Lagu sebelumnya">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="#FFFFFF" d="M11.6,12.88c-0.62,-0.4 -0.62,-1.36 0,-1.76l7.3,-4.65c0.68,-0.43 1.55,0.06 1.55,0.88v9.3c0,0.82 -0.87,1.31 -1.55,0.88l-7.3,-4.65zM3.6,12.88c-0.62,-0.4 -0.62,-1.36 0,-1.76l7.3,-4.65c0.68,-0.43 1.55,0.06 1.55,0.88v9.3c0,0.82 -0.87,1.31 -1.55,0.88l-7.3,-4.65z"/>
+                  </svg>
+                </button>
+                <button id="btnMediaPlayPause" class="btn-media-play" type="button" aria-label="Putar atau jeda">
+                  <svg id="iconPlayPause" viewBox="0 0 24 24">
+                    <path fill="#0A1416" d="M6.5,4.5h2.8c0.83,0 1.5,0.67 1.5,1.5v12c0,0.83 -0.67,1.5 -1.5,1.5H6.5C5.67,19.5 5,18.83 5,18V6C5,5.17 5.67,4.5 6.5,4.5zM14.7,4.5h2.8c0.83,0 1.5,0.67 1.5,1.5v12c0,0.83 -0.67,1.5 -1.5,1.5h-2.8c-0.83,0 -1.5,-0.67 -1.5,-1.5V6C13.2,5.17 13.87,4.5 14.7,4.5z"/>
+                  </svg>
+                </button>
+                <button id="btnMediaNext" class="btn-media" type="button" aria-label="Lagu berikutnya">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="#FFFFFF" d="M12.4,11.12c0.62,0.4 0.62,1.36 0,1.76l-7.3,4.65c-0.68,0.43 -1.55,-0.06 -1.55,-0.88v-9.3c0,-0.82 0.87,-1.31 1.55,-0.88l7.3,4.65zM20.4,11.12c0.62,0.4 0.62,1.36 0,1.76l-7.3,4.65c-0.68,0.43 -1.55,-0.06 -1.55,-0.88v-9.3c0,-0.82 0.87,-1.31 1.55,-0.88l7.3,4.65z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Dock (4 Ikon Squircle Gaya Apple) + Tombol CarPlay Semua Aplikasi -->
+            <div class="card-dock">
+              <div class="dock-header">
+                <span class="section-label">PINTASAN CEPAT</span>
+                <span class="dock-hint">Tekan lama untuk ubah aplikasi</span>
+              </div>
+
+              <div id="dockRow" class="dock-row"></div>
+
+              <button id="btnAppDrawer" class="btn-app-drawer" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#00E5FF" d="M2.5,6.5A1.5,1.5 0 0,1 4,5h1.5A1.5,1.5 0 0,1 7,6.5V8A1.5,1.5 0 0,1 5.5,9.5H4A1.5,1.5 0 0,1 2.5,8V6.5zM9.25,6.5A1.5,1.5 0 0,1 10.75,5h1.5A1.5,1.5 0 0,1 13.75,6.5V8A1.5,1.5 0 0,1 12.25,9.5h-1.5A1.5,1.5 0 0,1 9.25,8V6.5zM16,6.5A1.5,1.5 0 0,1 17.5,5H19A1.5,1.5 0 0,1 20.5,6.5V8A1.5,1.5 0 0,1 19,9.5H17.5A1.5,1.5 0 0,1 16,8V6.5zM2.5,14.5A1.5,1.5 0 0,1 4,13h1.5A1.5,1.5 0 0,1 7,14.5V16A1.5,1.5 0 0,1 5.5,17.5H4A1.5,1.5 0 0,1 2.5,16V14.5zM9.25,14.5A1.5,1.5 0 0,1 10.75,13h1.5A1.5,1.5 0 0,1 13.75,14.5V16A1.5,1.5 0 0,1 12.25,17.5h-1.5A1.5,1.5 0 0,1 9.25,16V14.5zM16,14.5A1.5,1.5 0 0,1 17.5,13H19A1.5,1.5 0 0,1 20.5,14.5V16A1.5,1.5 0 0,1 19,17.5H17.5A1.5,1.5 0 0,1 16,16V14.5z"/>
+                </svg>
+                <span>Semua Aplikasi</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== OVERLAY APP DRAWER (5 KOLOM + TOGGLE SQUIRCLE) ==================== -->
+      <div id="layoutAppDrawer" class="overlay-drawer">
+        <div class="drawer-top-bar">
+          <svg class="icon-carplay" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#00E5FF" d="M2.5,6.5A1.5,1.5 0 0,1 4,5h1.5A1.5,1.5 0 0,1 7,6.5V8A1.5,1.5 0 0,1 5.5,9.5H4A1.5,1.5 0 0,1 2.5,8V6.5zM9.25,6.5A1.5,1.5 0 0,1 10.75,5h1.5A1.5,1.5 0 0,1 13.75,6.5V8A1.5,1.5 0 0,1 12.25,9.5h-1.5A1.5,1.5 0 0,1 9.25,8V6.5zM16,6.5A1.5,1.5 0 0,1 17.5,5H19A1.5,1.5 0 0,1 20.5,6.5V8A1.5,1.5 0 0,1 19,9.5H17.5A1.5,1.5 0 0,1 16,8V6.5zM2.5,14.5A1.5,1.5 0 0,1 4,13h1.5A1.5,1.5 0 0,1 7,14.5V16A1.5,1.5 0 0,1 5.5,17.5H4A1.5,1.5 0 0,1 2.5,16V14.5zM9.25,14.5A1.5,1.5 0 0,1 10.75,13h1.5A1.5,1.5 0 0,1 13.75,14.5V16A1.5,1.5 0 0,1 12.25,17.5h-1.5A1.5,1.5 0 0,1 9.25,16V14.5zM16,14.5A1.5,1.5 0 0,1 17.5,13H19A1.5,1.5 0 0,1 20.5,14.5V16A1.5,1.5 0 0,1 19,17.5H17.5A1.5,1.5 0 0,1 16,16V14.5z"/>
+          </svg>
+          <span class="drawer-title">Semua Aplikasi</span>
+          <span id="tvDrawerCount" class="drawer-count">10 aplikasi</span>
+          <button id="btnToggleSquircle" class="btn-toggle-squircle" type="button">Ikon iOS: Aktif</button>
+          <button id="btnCloseDrawer" class="btn-close-drawer" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#FFFFFF" d="M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z"/>
+            </svg>
+            <span>Tutup</span>
+          </button>
+        </div>
+        <div class="drawer-divider"></div>
+        <div id="drawerGrid" class="drawer-grid"></div>
+      </div>
+
+      <!-- ==================== DIALOG APP PICKER ==================== -->
+      <div id="dialogBackdrop" class="dialog-backdrop">
+        <div class="dialog-box">
+          <div class="dialog-header">
+            <span id="pickerTitle" class="dialog-title">Pilih Aplikasi untuk Slot 1</span>
+            <button id="btnClearSlot" class="btn-clear-slot" type="button">Kosongkan Slot Ini</button>
+          </div>
+          <div id="pickerList" class="picker-list"></div>
+          <div class="dialog-footer">
+            <button id="btnCancelPicker" class="btn-cancel" type="button">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="androidToast" class="android-toast"></div>
+    </div>
+  </div>
+
+  <div class="preview-footnote">
+    Tip pratinjau: Klik <strong>Wi-Fi / Bluetooth / Pengaturan</strong> di bar atas untuk uji Intent pengaturan, <strong>tekan lama / klik-kanan</strong> tombol Quick Dock untuk ganti aplikasi, atau buka <strong>Semua Aplikasi</strong> untuk menguji tombol <strong>Ikon iOS: Aktif/Asli</strong>.
+  </div>
+
+  <script>
+    const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const MONTHS_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const SAMPLE_APPS = [
+      {
+        label: "Radio FM",
+        pkg: "com.nwd.radio",
+        grad: "linear-gradient(135deg, #FF7A2F, #FF2D55)",
+        svg: '<circle cx="12" cy="12" r="1.75" fill="#FFFFFF"/><path fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" d="M8.6,8.6A4.8,4.8 0 0,0 8.6,15.4M15.4,8.6A4.8,4.8 0 0,1 15.4,15.4M5.8,5.8A8.75,8.75 0 0,0 5.8,18.2M18.2,5.8A8.75,8.75 0 0,1 18.2,18.2"/>'
+      },
+      {
+        label: "DSP",
+        pkg: "com.nwd.dsp",
+        grad: "linear-gradient(135deg, #5B6B82, #2B3442)",
+        svg: '<path fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round" d="M6,4.5V19.5M12,4.5V19.5M18,4.5V19.5"/><circle cx="6" cy="9" r="2.1" fill="#FFFFFF"/><circle cx="12" cy="15" r="2.1" fill="#FFFFFF"/><circle cx="18" cy="7.5" r="2.1" fill="#FFFFFF"/>'
+      },
+      {
+        label: "BT Phone",
+        pkg: "com.nwd.bluetooth",
+        grad: "linear-gradient(135deg, #5EF277, #20C445)",
+        svg: '<path fill="#FFFFFF" d="M6.62,10.79a15.05,15.05 0 0,0 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1C10.61,21 3,13.39 3,4c0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/>'
+      },
+      {
+        label: "File Manager",
+        pkg: "com.nwd.filemanager",
+        grad: "linear-gradient(135deg, #4DC3FF, #007AFF)",
+        svg: '<path fill="#FFFFFF" d="M4.5,5.5h4.3c0.55,0 1.08,0.22 1.47,0.61l1.12,1.12c0.2,0.2 0.46,0.31 0.74,0.31h7.37c1.1,0 2,0.9 2,2v7.96c0,1.1 -0.9,2 -2,2h-15c-1.1,0 -2,-0.9 -2,-2v-10c0,-1.1 0.9,-2 2,-2z"/>'
+      },
+      {
+        label: "Google Maps",
+        pkg: "com.google.android.apps.maps",
+        grad: "linear-gradient(135deg, #34C759, #1E8E3E)",
+        svg: '<path fill="#FFFFFF" d="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zm0,9.5a2.5,2.5 0 1,1 0,-5 2.5,2.5 0 0,1 0,5z"/>'
+      },
+      {
+        label: "Spotify",
+        pkg: "com.spotify.music",
+        grad: "linear-gradient(135deg, #2EE66E, #169C46)",
+        svg: '<path fill="#FFFFFF" d="M18,3.8L9,5.7c-0.55,0.12 -0.95,0.61 -0.95,1.17v8.76c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V9.85l7.5,-1.58v5.56c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V4.95c0,-0.74 -0.68,-1.3 -1.45,-1.15z"/>'
+      },
+      {
+        label: "Car Settings",
+        pkg: "com.nwd.carsettings",
+        grad: "linear-gradient(135deg, #7A7A80, #48484D)",
+        svg: '<path fill="#FFFFFF" d="M19.43,12.98c0.04,-0.32 0.07,-0.64 0.07,-0.98s-0.03,-0.66 -0.07,-0.98l2.11,-1.65c0.19,-0.15 0.24,-0.42 0.12,-0.64l-2,-3.46c-0.12,-0.22 -0.39,-0.3 -0.61,-0.22l-2.49,1c-0.52,-0.4 -1.08,-0.73 -1.69,-0.98l-0.38,-2.65C14.46,2.18 14.25,2 14,2h-4c-0.25,0 -0.46,0.18 -0.49,0.42l-0.38,2.65c-0.61,0.25 -1.17,0.59 -1.69,0.98l-2.49,-1c-0.23,-0.09 -0.49,0 -0.61,0.22l-2,3.46c-0.13,0.22 -0.07,0.49 0.12,0.64l2.11,1.65c-0.04,0.32 -0.07,0.65 -0.07,0.98s0.03,0.66 0.07,0.98l-2.11,1.65c-0.19,0.15 -0.24,0.42 -0.12,0.64l2,3.46c0.12,0.22 0.39,0.3 0.61,0.22l2.49,-1c0.52,0.4 1.08,0.73 1.69,0.98l0.38,2.65c0.03,0.24 0.24,0.42 0.49,0.42h4c0.25,0 0.46,-0.18 0.49,-0.42l0.38,-2.65c0.61,-0.25 1.17,-0.59 1.69,-0.98l2.49,1c0.23,0.09 0.49,0 0.61,-0.22l2,-3.46c0.12,-0.22 0.07,-0.49 -0.12,-0.64l-2.11,-1.65zM12,15.5c-1.93,0 -3.5,-1.57 -3.5,-3.5s1.57,-3.5 3.5,-3.5 3.5,1.57 3.5,3.5 -1.57,3.5 -3.5,3.5z"/>'
+      },
+      {
+        label: "YouTube",
+        pkg: "com.google.android.youtube",
+        grad: "linear-gradient(135deg, #FF453A, #D70015)",
+        svg: '<path fill="#FFFFFF" d="M10,15l5.19,-3L10,9v6zm11.56,-7.83c0.13,0.47 0.22,1.1 0.28,1.9 0.07,0.8 0.1,1.49 0.1,2.09L22,12c0,2.19 -0.16,3.8 -0.44,4.83 -0.25,0.9 -0.83,1.48 -1.73,1.73 -0.47,0.13 -1.33,0.22 -2.65,0.28 -1.3,0.07 -2.49,0.1 -3.59,0.1L12,19c-4.19,0 -6.8,-0.16 -7.83,-0.44 -0.9,-0.25 -1.48,-0.83 -1.73,-1.73 -0.13,-0.47 -0.22,-1.1 -0.28,-1.9 -0.07,-0.8 -0.1,-1.49 -0.1,-2.09L2,12c0,-2.19 0.16,-3.8 0.44,-4.83 0.25,-0.9 0.83,-1.48 1.73,-1.73 0.47,-0.13 1.33,-0.22 2.65,-0.28 1.3,-0.07 2.49,-0.1 3.59,-0.1L12,5c4.19,0 6.8,0.16 7.83,0.44 0.9,0.25 1.48,0.83 1.73,1.73z"/>'
+      },
+      {
+        label: "Waze",
+        pkg: "com.waze",
+        grad: "linear-gradient(135deg, #5AC8FA, #0A84FF)",
+        svg: '<path fill="#FFFFFF" d="M12,2L4.5,20.29l0.71,0.71L12,18l6.79,3 0.71,-0.71z"/>'
+      },
+      {
+        label: "DVR Camera",
+        pkg: "com.nwd.dvr",
+        grad: "linear-gradient(135deg, #BF5AF2, #8944AB)",
+        svg: '<path fill="#FFFFFF" d="M17,10.5V7a1,1 0 0,0 -1,-1H4a1,1 0 0,0 -1,1v10a1,1 0 0,0 1,1h12a1,1 0 0,0 1,-1v-3.5l4,4v-11l-4,4z"/>'
+      }
+    ];
+
+    const TRACKS = [
+      { title: "Separuh Nafas — Dewa 19", artist: "Dewa 19 • Spotify" },
+      { title: "Kangen — Dewa 19", artist: "Dewa 19 • Spotify" },
+      { title: "Dan — Sheila On 7", artist: "Sheila On 7 • YouTube Music" }
+    ];
+
+    let dockSlots = ["com.nwd.radio", "com.nwd.dsp", "com.nwd.bluetooth", "com.nwd.filemanager"];
+    let mediaActiveMode = true;
+    let isPlaying = true;
+    let trackIdx = 0;
+    let activePickerSlot = null;
+    let gpsStateIdx = 0;
+    let squircleMaskOn = true;
+    let toastTimer = null;
+
+    const tvClockTime = document.getElementById("tvClockTime");
+    const tvClockSeconds = document.getElementById("tvClockSeconds");
+    const tvDateIndonesian = document.getElementById("tvDateIndonesian");
+    const tvSpeedValue = document.getElementById("tvSpeedValue");
+    const progressSpeedFill = document.getElementById("progressSpeedFill");
+    const tvGpsStatus = document.getElementById("tvGpsStatus");
+    const speedSlider = document.getElementById("speedSlider");
+    const speedSliderVal = document.getElementById("speedSliderVal");
+
+    const tvTrackTitle = document.getElementById("tvTrackTitle");
+    const tvTrackArtist = document.getElementById("tvTrackArtist");
+    const tvMediaAccessBadge = document.getElementById("tvMediaAccessBadge");
+    const iconPlayPause = document.getElementById("iconPlayPause");
+
+    const dockRow = document.getElementById("dockRow");
+    const layoutAppDrawer = document.getElementById("layoutAppDrawer");
+    const btnToggleSquircle = document.getElementById("btnToggleSquircle");
+    const drawerGrid = document.getElementById("drawerGrid");
+    const tvDrawerCount = document.getElementById("tvDrawerCount");
+
+    const dialogBackdrop = document.getElementById("dialogBackdrop");
+    const pickerTitle = document.getElementById("pickerTitle");
+    const btnClearSlot = document.getElementById("btnClearSlot");
+    const pickerList = document.getElementById("pickerList");
+    const androidToast = document.getElementById("androidToast");
+
+    function showToast(msg) {
+      androidToast.textContent = msg;
+      androidToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => androidToast.classList.remove("show"), 2200);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      tvClockTime.textContent = `${hh}:${mm}`;
+      tvClockSeconds.textContent = `:${ss}`;
+      tvDateIndonesian.textContent = `${DAYS_ID[now.getDay()]}, ${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function updateSpeed(kmh) {
+      tvSpeedValue.textContent = String(kmh);
+      speedSliderVal.textContent = `${kmh} km/jam`;
+      progressSpeedFill.style.width = `${Math.min(100, (kmh / 160) * 100)}%`;
+    }
+
+    function renderMedia() {
+      if (mediaActiveMode) {
+        const t = TRACKS[trackIdx];
+        tvTrackTitle.textContent = t.title;
+        tvTrackArtist.textContent = t.artist;
+        tvMediaAccessBadge.style.display = "none";
+      } else {
+        tvTrackTitle.textContent = "Pemutar Media";
+        tvTrackArtist.textContent = "Mode tombol media • Ketuk untuk aktifkan judul lagu";
+        tvMediaAccessBadge.style.display = "inline-block";
+      }
+      iconPlayPause.innerHTML = isPlaying
+        ? '<path fill="#0A1416" d="M6.5,4.5h2.8c0.83,0 1.5,0.67 1.5,1.5v12c0,0.83 -0.67,1.5 -1.5,1.5H6.5C5.67,19.5 5,18.83 5,18V6C5,5.17 5.67,4.5 6.5,4.5zM14.7,4.5h2.8c0.83,0 1.5,0.67 1.5,1.5v12c0,0.83 -0.67,1.5 -1.5,1.5h-2.8c-0.83,0 -1.5,-0.67 -1.5,-1.5V6C13.2,5.17 13.87,4.5 14.7,4.5z"/>'
+        : '<path fill="#0A1416" d="M7.5,5.6c0,-1.08 1.18,-1.74 2.1,-1.18l10.2,6.4c0.86,0.54 0.86,1.82 0,2.36l-10.2,6.4c-0.92,0.56 -2.1,-0.1 -2.1,-1.18V5.6z"/>';
+    }
+
+    function renderDock() {
+      dockRow.innerHTML = "";
+      dockSlots.forEach((pkg, idx) => {
+        const app = SAMPLE_APPS.find((a) => a.pkg === pkg) || SAMPLE_APPS[idx];
+        const slotEl = document.createElement("div");
+        slotEl.className = "dock-slot";
+        slotEl.innerHTML = `
+          <div class="ios-squircle-56" style="background: ${app.grad};">
+            <svg viewBox="0 0 24 24">${app.svg}</svg>
+          </div>
+          <div class="dock-label">${app.label}</div>
+        `;
+
+        let pressTimer = null;
+        let longPressed = false;
+        slotEl.addEventListener("pointerdown", () => {
+          longPressed = false;
+          pressTimer = setTimeout(() => {
+            longPressed = true;
+            openAppPicker(idx);
+          }, 500);
+        });
+        const cancelPress = () => clearTimeout(pressTimer);
+        slotEl.addEventListener("pointerup", cancelPress);
+        slotEl.addEventListener("pointerleave", cancelPress);
+
+        slotEl.addEventListener("click", () => {
+          if (longPressed) return;
+          showToast(`Membuka ${app.label} (${app.pkg})`);
+        });
+
+        slotEl.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          openAppPicker(idx);
+        });
+
+        dockRow.appendChild(slotEl);
+      });
+    }
+
+    function renderDrawer() {
+      tvDrawerCount.textContent = `${SAMPLE_APPS.length} aplikasi`;
+      btnToggleSquircle.textContent = squircleMaskOn ? "Ikon iOS: Aktif" : "Ikon iOS: Asli";
+      btnToggleSquircle.style.color = squircleMaskOn ? "var(--accent-cyan)" : "var(--text-secondary)";
+      drawerGrid.innerHTML = "";
+
+      SAMPLE_APPS.forEach((app) => {
+        const item = document.createElement("div");
+        item.className = "drawer-item";
+        const squircleStyle = squircleMaskOn
+          ? `background: ${app.grad}; border-radius: 14px;`
+          : `background: ${app.grad}; border-radius: 50%; transform: scale(0.92);`;
+        item.innerHTML = `
+          <div class="ios-squircle-56" style="${squircleStyle}">
+            <svg viewBox="0 0 24 24">${app.svg}</svg>
+          </div>
+          <div class="drawer-item-name">${app.label}</div>
+        `;
+        item.addEventListener("click", () => {
+          closeDrawer();
+          showToast(`Membuka ${app.label}`);
+        });
+        drawerGrid.appendChild(item);
+      });
+    }
+
+    function openAppPicker(slotIndex) {
+      activePickerSlot = slotIndex;
+      pickerTitle.textContent = `Pilih Aplikasi untuk Slot ${slotIndex + 1}`;
+      btnClearSlot.style.display = "inline-block";
+      pickerList.innerHTML = "";
+
+      SAMPLE_APPS.forEach((app) => {
+        const row = document.createElement("div");
+        row.className = "picker-item";
+        row.innerHTML = `
+          <div class="picker-icon" style="background: ${app.grad};">
+            <svg viewBox="0 0 24 24">${app.svg}</svg>
+          </div>
+          <div>
+            <div class="picker-label">${app.label}</div>
+            <div class="picker-pkg">${app.pkg}</div>
+          </div>
+        `;
+        row.addEventListener("click", () => {
+          dockSlots[activePickerSlot] = app.pkg;
+          renderDock();
+          dialogBackdrop.classList.remove("open");
+          showToast(`${app.label} dipasang di Slot ${activePickerSlot + 1}`);
+        });
+        pickerList.appendChild(row);
+      });
+
+      dialogBackdrop.classList.add("open");
+    }
+
+    function openDrawer() {
+      layoutAppDrawer.classList.add("open");
+      document.getElementById("toggleDrawerBtn").classList.add("active");
+      document.getElementById("toggleDrawerBtn").textContent = "Tutup App Drawer";
+    }
+
+    function closeDrawer() {
+      layoutAppDrawer.classList.remove("open");
+      document.getElementById("toggleDrawerBtn").classList.remove("active");
+      document.getElementById("toggleDrawerBtn").textContent = "Buka App Drawer";
+    }
+
+    // Top Quick Connectivity Bar clicks (Simulasi Android Settings Intents)
+    document.getElementById("btnQuickWifi").addEventListener("click", () => {
+      showToast("Membuka Pengaturan Wi-Fi (Settings.ACTION_WIFI_SETTINGS)");
+    });
+    document.getElementById("btnQuickBluetooth").addEventListener("click", () => {
+      showToast("Membuka Pengaturan Bluetooth (Settings.ACTION_BLUETOOTH_SETTINGS)");
+    });
+    document.getElementById("btnQuickSettings").addEventListener("click", () => {
+      showToast("Membuka Pengaturan Sistem (Settings.ACTION_SETTINGS)");
+    });
+
+    speedSlider.addEventListener("input", (e) => updateSpeed(Number(e.target.value)));
+
+    const GPS_STATES = [
+      { text: "GPS Aktif (±4m)", color: "var(--status-active)" },
+      { text: "Mencari sinyal GPS…", color: "var(--text-secondary)" },
+      { text: "Izin GPS belum aktif • Ketuk untuk izinkan", color: "var(--status-warning)" }
+    ];
+    document.getElementById("cardSpeedometer").addEventListener("click", () => {
+      gpsStateIdx = (gpsStateIdx + 1) % GPS_STATES.length;
+      const st = GPS_STATES[gpsStateIdx];
+      tvGpsStatus.textContent = st.text;
+      tvGpsStatus.style.color = st.color;
+      if (gpsStateIdx !== 0) updateSpeed(0);
+      else updateSpeed(Number(speedSlider.value));
+    });
+
+    document.getElementById("btnMediaPlayPause").addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      renderMedia();
+    });
+    document.getElementById("btnMediaNext").addEventListener("click", () => {
+      trackIdx = (trackIdx + 1) % TRACKS.length;
+      isPlaying = true;
+      renderMedia();
+    });
+    document.getElementById("btnMediaPrev").addEventListener("click", () => {
+      trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length;
+      isPlaying = true;
+      renderMedia();
+    });
+
+    document.getElementById("toggleMediaMode").addEventListener("click", (e) => {
+      mediaActiveMode = !mediaActiveMode;
+      e.target.classList.toggle("active", mediaActiveMode);
+      e.target.textContent = mediaActiveMode ? "Media: Sesi Aktif" : "Media: Mode Fallback";
+      renderMedia();
+    });
+
+    tvMediaAccessBadge.addEventListener("click", () => {
+      mediaActiveMode = true;
+      document.getElementById("toggleMediaMode").classList.add("active");
+      document.getElementById("toggleMediaMode").textContent = "Media: Sesi Aktif";
+      renderMedia();
+      showToast("Akses Notifikasi Media diaktifkan (simulasi)");
+    });
+
+    document.getElementById("btnAppDrawer").addEventListener("click", openDrawer);
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    document.getElementById("toggleDrawerBtn").addEventListener("click", () => {
+      if (layoutAppDrawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
+
+    btnToggleSquircle.addEventListener("click", () => {
+      squircleMaskOn = !squircleMaskOn;
+      renderDrawer();
+    });
+
+    btnClearSlot.addEventListener("click", () => {
+      if (activePickerSlot !== null) {
+        dockSlots[activePickerSlot] = SAMPLE_APPS[activePickerSlot].pkg;
+        renderDock();
+        showToast(`Slot ${activePickerSlot + 1} dikembalikan ke default`);
+      }
+      dialogBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("btnCancelPicker").addEventListener("click", () => {
+      dialogBackdrop.classList.remove("open");
+    });
+
+    // Init
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateSpeed(68);
+    renderMedia();
+    renderDock();
+    renderDrawer();
+  </script>
+</body>
+</html>

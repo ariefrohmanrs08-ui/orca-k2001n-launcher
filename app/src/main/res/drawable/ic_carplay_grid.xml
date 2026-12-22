@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Signature Apple CarPlay 2x4 rounded squircle app grid -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M2.5,6.5A1.5,1.5 0 0,1 4,5h1.5A1.5,1.5 0 0,1 7,6.5V8A1.5,1.5 0 0,1 5.5,9.5H4A1.5,1.5 0 0,1 2.5,8V6.5zM9.25,6.5A1.5,1.5 0 0,1 10.75,5h1.5A1.5,1.5 0 0,1 13.75,6.5V8A1.5,1.5 0 0,1 12.25,9.5h-1.5A1.5,1.5 0 0,1 9.25,8V6.5zM16,6.5A1.5,1.5 0 0,1 17.5,5H19A1.5,1.5 0 0,1 20.5,6.5V8A1.5,1.5 0 0,1 19,9.5H17.5A1.5,1.5 0 0,1 16,8V6.5zM2.5,14.5A1.5,1.5 0 0,1 4,13h1.5A1.5,1.5 0 0,1 7,14.5V16A1.5,1.5 0 0,1 5.5,17.5H4A1.5,1.5 0 0,1 2.5,16V14.5zM9.25,14.5A1.5,1.5 0 0,1 10.75,13h1.5A1.5,1.5 0 0,1 13.75,14.5V16A1.5,1.5 0 0,1 12.25,17.5h-1.5A1.5,1.5 0 0,1 9.25,16V14.5zM16,14.5A1.5,1.5 0 0,1 17.5,13H19A1.5,1.5 0 0,1 20.5,14.5V16A1.5,1.5 0 0,1 19,17.5H17.5A1.5,1.5 0 0,1 16,16V14.5z" />
+</vector>

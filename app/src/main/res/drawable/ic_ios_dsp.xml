@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Apple-style DSP / Equalizer vertical sliders -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6,4.5V19.5M12,4.5V19.5M18,4.5V19.5"
+        android:strokeWidth="2"
+        android:strokeColor="#B3FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4.2,9A1.8,1.8 0 0,1 7.8,9A1.8,1.8 0 0,1 4.2,9Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.2,15A1.8,1.8 0 0,1 13.8,15A1.8,1.8 0 0,1 10.2,15Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.2,7.5A1.8,1.8 0 0,1 19.8,7.5A1.8,1.8 0 0,1 16.2,7.5Z" />
+</vector>

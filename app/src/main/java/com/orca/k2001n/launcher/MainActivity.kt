@@ -13,6 +13,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -33,12 +34,24 @@ import com.orca.k2001n.launcher.helper.SpeedometerManager
 import com.orca.k2001n.launcher.model.AppInfo
 import com.orca.k2001n.launcher.ui.AppGridAdapter
 import com.orca.k2001n.launcher.ui.AppPickerAdapter
+import com.orca.k2001n.launcher.ui.SquircleOutlineProvider
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
+
+    private data class DockPreset(
+        val labelRes: Int,
+        val bgRes: Int,
+        val iconRes: Int
+    )
+
+    // Top Quick Connectivity Bar views
+    private lateinit var btnQuickWifi: View
+    private lateinit var btnQuickBluetooth: View
+    private lateinit var btnQuickSettings: View
 
     // Clock & Date views
     private lateinit var tvClockTime: TextView
@@ -60,14 +73,16 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     private lateinit var btnMediaPlayPause: ImageButton
     private lateinit var btnMediaNext: ImageButton
 
-    // Quick Dock views (4 slots)
+    // Quick Dock views (4 Apple Squircle slots)
     private lateinit var dockSlotContainers: List<LinearLayout>
+    private lateinit var dockIconWrappers: List<FrameLayout>
     private lateinit var dockSlotIcons: List<ImageView>
     private lateinit var dockSlotLabels: List<TextView>
 
     // App Drawer views
     private lateinit var btnAppDrawer: View
     private lateinit var layoutAppDrawer: View
+    private lateinit var btnToggleSquircle: TextView
     private lateinit var btnCloseDrawer: View
     private lateinit var tvDrawerCount: TextView
     private lateinit var tvDrawerLoading: TextView
@@ -87,6 +102,13 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     private var currentGpsState: SpeedometerManager.GpsState = SpeedometerManager.GpsState.SEARCHING
     private var hasRequestedLocationOnce = false
     private var activePickerDialog: AlertDialog? = null
+
+    private val dockPresets = listOf(
+        DockPreset(R.string.dock_preset_radio, R.drawable.bg_squircle_radio, R.drawable.ic_ios_radio),
+        DockPreset(R.string.dock_preset_dsp, R.drawable.bg_squircle_dsp, R.drawable.ic_ios_dsp),
+        DockPreset(R.string.dock_preset_phone, R.drawable.bg_squircle_phone, R.drawable.ic_ios_phone),
+        DockPreset(R.string.dock_preset_files, R.drawable.bg_squircle_files, R.drawable.ic_ios_files)
+    )
 
     private val clockRunnable = object : Runnable {
         override fun run() {
@@ -117,6 +139,7 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         setupBackNavigation()
         registerPackageReceiver()
 
+        updateSquircleToggleUi()
         updateClockAndDate()
         refreshQuickDockViews()
         loadInstalledApps()
@@ -124,7 +147,6 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        // Saat tombol fisik Home ditekan, tutup App Drawer jika sedang terbuka
         if (isAppDrawerOpen()) {
             closeAppDrawer()
         }
@@ -213,6 +235,10 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     }
 
     private fun bindViews() {
+        btnQuickWifi = findViewById(R.id.btnQuickWifi)
+        btnQuickBluetooth = findViewById(R.id.btnQuickBluetooth)
+        btnQuickSettings = findViewById(R.id.btnQuickSettings)
+
         tvClockTime = findViewById(R.id.tvClockTime)
         tvClockSeconds = findViewById(R.id.tvClockSeconds)
         tvDateIndonesian = findViewById(R.id.tvDateIndonesian)
@@ -230,7 +256,6 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         btnMediaPlayPause = findViewById(R.id.btnMediaPlayPause)
         btnMediaNext = findViewById(R.id.btnMediaNext)
 
-        // Aktifkan efek marquee pada judul lagu panjang
         tvTrackTitle.isSelected = true
 
         dockSlotContainers = listOf(
@@ -238,6 +263,12 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
             findViewById(R.id.dockSlot1),
             findViewById(R.id.dockSlot2),
             findViewById(R.id.dockSlot3)
+        )
+        dockIconWrappers = listOf(
+            findViewById(R.id.dockIconWrap0),
+            findViewById(R.id.dockIconWrap1),
+            findViewById(R.id.dockIconWrap2),
+            findViewById(R.id.dockIconWrap3)
         )
         dockSlotIcons = listOf(
             findViewById(R.id.ivDockIcon0),
@@ -254,6 +285,7 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
 
         btnAppDrawer = findViewById(R.id.btnAppDrawer)
         layoutAppDrawer = findViewById(R.id.layoutAppDrawer)
+        btnToggleSquircle = findViewById(R.id.btnToggleSquircle)
         btnCloseDrawer = findViewById(R.id.btnCloseDrawer)
         tvDrawerCount = findViewById(R.id.tvDrawerCount)
         tvDrawerLoading = findViewById(R.id.tvDrawerLoading)
@@ -268,16 +300,22 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
                 showQuickPinSlotChooser(app)
             }
         )
+        appGridAdapter.setSquircleMaskEnabled(dockPreferences.isSquircleMaskEnabled())
         rvAppDrawer.layoutManager = GridLayoutManager(this, APP_DRAWER_COLUMNS)
         rvAppDrawer.setHasFixedSize(true)
         rvAppDrawer.adapter = appGridAdapter
     }
 
     private fun setupListeners() {
+        // Top Quick Connectivity Bar (Wi-Fi, Bluetooth, Settings)
+        btnQuickWifi.setOnClickListener { openSystemSettings(Settings.ACTION_WIFI_SETTINGS) }
+        btnQuickBluetooth.setOnClickListener { openSystemSettings(Settings.ACTION_BLUETOOTH_SETTINGS) }
+        btnQuickSettings.setOnClickListener { openSystemSettings(Settings.ACTION_SETTINGS) }
+
         cardSpeedometer.setOnClickListener {
             when (currentGpsState) {
                 SpeedometerManager.GpsState.PERMISSION_NEEDED -> requestLocationPermissions()
-                SpeedometerManager.GpsState.GPS_DISABLED -> openLocationSettings()
+                SpeedometerManager.GpsState.GPS_DISABLED -> openSystemSettings(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 else -> {
                     speedometerManager.stop()
                     speedometerManager.start()
@@ -323,6 +361,13 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
 
         btnAppDrawer.setOnClickListener { openAppDrawer() }
         btnCloseDrawer.setOnClickListener { closeAppDrawer() }
+
+        btnToggleSquircle.setOnClickListener {
+            val nextEnabled = !dockPreferences.isSquircleMaskEnabled()
+            dockPreferences.setSquircleMaskEnabled(nextEnabled)
+            appGridAdapter.setSquircleMaskEnabled(nextEnabled)
+            updateSquircleToggleUi()
+        }
     }
 
     private fun setupBackNavigation() {
@@ -331,7 +376,6 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
                 if (isAppDrawerOpen()) {
                     closeAppDrawer()
                 }
-                // Di layar utama Home Launcher, tombol Back fisik tidak keluar dari launcher
             }
         })
     }
@@ -385,6 +429,19 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         tvMediaAccessBadge.visibility = if (state.hasListenerPermission) View.GONE else View.VISIBLE
         btnMediaPlayPause.setImageResource(
             if (state.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+        )
+    }
+
+    private fun updateSquircleToggleUi() {
+        val enabled = dockPreferences.isSquircleMaskEnabled()
+        btnToggleSquircle.setText(
+            if (enabled) R.string.drawer_squircle_on else R.string.drawer_squircle_off
+        )
+        btnToggleSquircle.setTextColor(
+            ContextCompat.getColor(
+                this,
+                if (enabled) R.color.accent_cyan else R.color.text_secondary
+            )
         )
     }
 
@@ -442,41 +499,80 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
 
     private fun refreshQuickDockViews() {
         val pm = packageManager
+        val vectorPadPx = dpToPx(12)
+        val appPadPx = dpToPx(4)
+
         for (slotIndex in 0 until DockPreferences.SLOT_COUNT) {
+            val iconWrap = dockIconWrappers[slotIndex]
             val iconView = dockSlotIcons[slotIndex]
             val labelView = dockSlotLabels[slotIndex]
             val savedPkg = dockPreferences.getPackageName(slotIndex)
 
             if (savedPkg == null) {
-                bindEmptyDockSlot(iconView, labelView)
+                bindApplePresetSlot(slotIndex, iconWrap, iconView, labelView, vectorPadPx)
                 continue
             }
 
             val cachedApp = installedApps.firstOrNull { it.packageName == savedPkg }
-            if (cachedApp != null) {
-                iconView.setImageDrawable(cachedApp.icon)
-                labelView.text = cachedApp.label
-                labelView.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
-                continue
+            val resolvedLabel: String
+            val resolvedIcon = if (cachedApp != null) {
+                resolvedLabel = cachedApp.label
+                cachedApp.icon
+            } else {
+                try {
+                    val appInfo = pm.getApplicationInfo(savedPkg, 0)
+                    resolvedLabel = pm.getApplicationLabel(appInfo).toString()
+                    pm.getApplicationIcon(appInfo)
+                } catch (_: PackageManager.NameNotFoundException) {
+                    bindApplePresetSlot(slotIndex, iconWrap, iconView, labelView, vectorPadPx)
+                    continue
+                }
             }
 
-            try {
-                val appInfo = pm.getApplicationInfo(savedPkg, 0)
-                val appIcon = pm.getApplicationIcon(appInfo)
-                val appLabel = pm.getApplicationLabel(appInfo).toString()
-                iconView.setImageDrawable(appIcon)
-                labelView.text = appLabel
-                labelView.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
-            } catch (_: PackageManager.NameNotFoundException) {
-                bindEmptyDockSlot(iconView, labelView)
+            // Jika paket/label cocok dengan 4 kategori khas CarPlay (Radio, DSP, BT Phone, File Manager),
+            // tampilkan ikon gradien squircle Apple agar tetap seragam dan tajam di head unit Allwinner T3.
+            val matchedApplePreset = matchAppleStylePreset(savedPkg, resolvedLabel)
+            if (matchedApplePreset != null) {
+                iconWrap.setBackgroundResource(matchedApplePreset.bgRes)
+                SquircleOutlineProvider.applyMask(iconWrap, enabled = true, useCardBackground = false)
+                iconView.setPadding(vectorPadPx, vectorPadPx, vectorPadPx, vectorPadPx)
+                iconView.setImageResource(matchedApplePreset.iconRes)
+            } else {
+                SquircleOutlineProvider.applyMask(iconWrap, enabled = true, useCardBackground = true)
+                iconView.setPadding(appPadPx, appPadPx, appPadPx, appPadPx)
+                iconView.setImageDrawable(resolvedIcon)
             }
+
+            labelView.text = resolvedLabel
+            labelView.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
         }
     }
 
-    private fun bindEmptyDockSlot(iconView: ImageView, labelView: TextView) {
-        iconView.setImageResource(R.drawable.ic_add_app)
-        labelView.setText(R.string.dock_empty_slot)
+    private fun bindApplePresetSlot(
+        slotIndex: Int,
+        iconWrap: FrameLayout,
+        iconView: ImageView,
+        labelView: TextView,
+        vectorPadPx: Int
+    ) {
+        val preset = dockPresets[slotIndex.coerceIn(0, dockPresets.lastIndex)]
+        iconWrap.setBackgroundResource(preset.bgRes)
+        SquircleOutlineProvider.applyMask(iconWrap, enabled = true, useCardBackground = false)
+        iconView.setPadding(vectorPadPx, vectorPadPx, vectorPadPx, vectorPadPx)
+        iconView.setImageResource(preset.iconRes)
+        labelView.setText(preset.labelRes)
         labelView.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+    }
+
+    private fun matchAppleStylePreset(packageName: String, label: String): DockPreset? {
+        val hay = "${packageName.lowercase(Locale.US)} ${label.lowercase(Locale.US)}"
+        return when {
+            hay.contains("radio") || hay.contains("fm") -> dockPresets[0]
+            hay.contains("dsp") || hay.contains("equalizer") || hay.contains("eq") -> dockPresets[1]
+            hay.contains("phone") || hay.contains("dialer") || hay.contains("bluetooth") || hay.contains("btcall") -> dockPresets[2]
+            hay.contains("file") || hay.contains("explorer") || hay.contains("documentsui") -> dockPresets[3]
+            else -> null
+        }
     }
 
     private fun showAppPickerDialog(slotIndex: Int) {
@@ -535,7 +631,7 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
             val pkg = dockPreferences.getPackageName(idx)
             val currentName = installedApps.firstOrNull { it.packageName == pkg }?.label
                 ?: pkg
-                ?: getString(R.string.drawer_slot_empty_label)
+                ?: getString(dockPresets[idx].labelRes)
             getString(R.string.drawer_pin_slot_option, idx + 1, currentName)
         }
 
@@ -594,7 +690,6 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
             }
         }
 
-        // Fallback untuk aplikasi sistem head unit NWD dengan activity launcher khusus
         val fallbackApp = installedApps.firstOrNull { it.packageName == targetPackage }
         if (fallbackApp != null) {
             val componentIntent = Intent(Intent.ACTION_MAIN).apply {
@@ -623,13 +718,27 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         )
     }
 
-    private fun openLocationSettings() {
+    private fun openSystemSettings(action: String) {
+        val intent = Intent(action).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         try {
-            startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            startActivity(intent)
         } catch (_: Exception) {
-            // Abaikan jika ROM tidak menyediakan intent pengaturan lokasi
+            // Fallback ke pengaturan umum jika ROM head unit tidak menyediakan sub-menu spesifik
+            if (action != Settings.ACTION_SETTINGS) {
+                try {
+                    startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return
+                } catch (_: Exception) {
+                    // Lanjut ke pesan Toast
+                }
+            }
+            Toast.makeText(this, R.string.settings_intent_unavailable, Toast.LENGTH_SHORT).show()
         }
     }
+
+    private fun dpToPx(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()
 
     companion object {
         private const val REQ_LOCATION_PERMISSION = 1001

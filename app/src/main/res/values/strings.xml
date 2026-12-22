@@ -3,6 +3,13 @@
     <string name="app_name">Orca K2001N Launcher</string>
     <string name="media_listener_service_label">Orca Kontrol Media</string>
 
+    <!-- Top Quick Connectivity Bar -->
+    <string name="top_bar_brand">ORCA K2001N</string>
+    <string name="quick_wifi">Wi-Fi</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_settings">Pengaturan</string>
+    <string name="settings_intent_unavailable">Menu pengaturan ini tidak tersedia di sistem</string>
+
     <!-- Speedometer / GPS -->
     <string name="unit_kmh">km/jam</string>
     <string name="gps_status_searching">Mencari sinyal GPS…</string>
@@ -24,24 +31,30 @@
     <string name="cd_play_pause">Putar atau jeda</string>
     <string name="cd_next">Lagu berikutnya</string>
 
-    <!-- Quick Dock -->
+    <!-- Quick Dock (4 Slot Preset Bergaya Apple CarPlay) -->
     <string name="quick_dock_title">PINTASAN CEPAT</string>
     <string name="quick_dock_hint">Tekan lama untuk ubah aplikasi</string>
+    <string name="dock_preset_radio">Radio FM</string>
+    <string name="dock_preset_dsp">DSP</string>
+    <string name="dock_preset_phone">BT Phone</string>
+    <string name="dock_preset_files">File Manager</string>
     <string name="dock_empty_slot">Pilih App</string>
     <string name="dock_slot_title">Pilih Aplikasi untuk Slot %1$d</string>
     <string name="dock_clear_slot">Kosongkan Slot Ini</string>
     <string name="dock_app_not_found">Aplikasi tidak ditemukan. Pilih ulang pintasan.</string>
     <string name="dock_app_pinned">%1$s dipasang di Slot %2$d</string>
-    <string name="dock_slot_cleared">Slot %1$d dikosongkan</string>
+    <string name="dock_slot_cleared">Slot %1$d dikembalikan ke default</string>
 
     <!-- App Drawer -->
-    <string name="btn_all_apps">SEMUA APLIKASI</string>
+    <string name="btn_all_apps">Semua Aplikasi</string>
     <string name="drawer_title">Semua Aplikasi</string>
     <string name="drawer_app_count">%1$d aplikasi</string>
+    <string name="drawer_squircle_on">Ikon iOS: Aktif</string>
+    <string name="drawer_squircle_off">Ikon iOS: Asli</string>
     <string name="drawer_close">Tutup</string>
     <string name="drawer_loading">Memuat daftar aplikasi…</string>
     <string name="drawer_pin_dialog_title">Pasang \"%1$s\" ke Quick Dock</string>
     <string name="drawer_pin_slot_option">Slot %1$d (%2$s)</string>
-    <string name="drawer_slot_empty_label">Kosong</string>
+    <string name="drawer_slot_empty_label">Belum dipilih</string>
     <string name="cancel">Batal</string>
 </resources>

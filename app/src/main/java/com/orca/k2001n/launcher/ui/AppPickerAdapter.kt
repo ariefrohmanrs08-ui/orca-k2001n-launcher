@@ -3,6 +3,7 @@ package com.orca.k2001n.launcher.ui
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -22,6 +23,7 @@ class AppPickerAdapter(
 
     override fun onBindViewHolder(holder: PickerViewHolder, position: Int) {
         val app = apps[position]
+        SquircleOutlineProvider.applyMask(holder.flIconSquircle, true)
         holder.ivIcon.setImageDrawable(app.icon)
         holder.tvLabel.text = app.label
         holder.tvPackage.text = app.packageName
@@ -31,6 +33,7 @@ class AppPickerAdapter(
     override fun getItemCount(): Int = apps.size
 
     class PickerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val flIconSquircle: FrameLayout = itemView.findViewById(R.id.flPickerIconSquircle)
         val ivIcon: ImageView = itemView.findViewById(R.id.ivPickerIcon)
         val tvLabel: TextView = itemView.findViewById(R.id.tvPickerLabel)
         val tvPackage: TextView = itemView.findViewById(R.id.tvPickerPackage)

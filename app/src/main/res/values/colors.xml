@@ -7,11 +7,29 @@
     <color name="bg_surface_pressed">#303238</color>
     <color name="bg_drawer_overlay">#F5121212</color>
 
-    <!-- Accent #00E5FF (Cyan Neon) -->
+    <!-- Accent #00E5FF (Cyan Neon) & Apple Clean Highlights -->
     <color name="accent_cyan">#00E5FF</color>
     <color name="accent_cyan_dark">#00B8D4</color>
-    <color name="accent_cyan_subtle">#2600E5FF</color>
+    <color name="accent_cyan_subtle">#2200E5FF</color>
     <color name="accent_cyan_border">#5500E5FF</color>
+
+    <!-- Apple / iOS Icon Gradient Palette -->
+    <color name="ios_radio_start">#FF7A2F</color>
+    <color name="ios_radio_end">#FF2D55</color>
+    <color name="ios_dsp_start">#5B6B82</color>
+    <color name="ios_dsp_end">#2B3442</color>
+    <color name="ios_phone_start">#5EF277</color>
+    <color name="ios_phone_end">#20C445</color>
+    <color name="ios_files_start">#4DC3FF</color>
+    <color name="ios_files_end">#007AFF</color>
+    <color name="ios_music_start">#FF4D6D</color>
+    <color name="ios_music_end">#FA233B</color>
+    <color name="ios_wifi_start">#38B6FF</color>
+    <color name="ios_wifi_end">#007AFF</color>
+    <color name="ios_bt_start">#2D8CFF</color>
+    <color name="ios_bt_end">#0055D4</color>
+    <color name="ios_settings_start">#7A7A80</color>
+    <color name="ios_settings_end">#48484D</color>
 
     <!-- Text Colors -->
     <color name="text_primary">#FFFFFF</color>

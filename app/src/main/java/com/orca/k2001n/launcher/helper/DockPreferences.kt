@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /**
- * Menyimpan dan membaca paket aplikasi untuk 4 slot Quick Dock di SharedPreferences.
+ * Menyimpan paket aplikasi untuk 4 slot Quick Dock serta preferensi masking squircle iOS.
  */
 class DockPreferences(context: Context) {
 
@@ -27,11 +27,18 @@ class DockPreferences(context: Context) {
         prefs.edit().remove(slotKey(slotIndex)).apply()
     }
 
+    fun isSquircleMaskEnabled(): Boolean = prefs.getBoolean(KEY_SQUIRCLE_MASK, true)
+
+    fun setSquircleMaskEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SQUIRCLE_MASK, enabled).apply()
+    }
+
     private fun slotKey(slotIndex: Int): String = "$KEY_PREFIX$slotIndex"
 
     companion object {
         const val SLOT_COUNT = 4
         private const val PREFS_NAME = "orca_k2001n_dock_prefs"
         private const val KEY_PREFIX = "dock_slot_"
+        private const val KEY_SQUIRCLE_MASK = "drawer_squircle_mask"
     }
 }
