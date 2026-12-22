@@ -950,6 +950,111 @@
       opacity: 1;
     }
 
+    /* Popup Simulasi Pengaturan (Wi-Fi / Bluetooth / Pengaturan) */
+    .settings-popup-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+    }
+
+    .settings-popup-backdrop.open {
+      display: flex;
+    }
+
+    .settings-popup-card {
+      width: 460px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-cyan-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .settings-popup-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settings-popup-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .settings-popup-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .settings-popup-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .settings-popup-sub {
+      font-size: 12px;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .settings-popup-chain {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .settings-popup-chain code {
+      color: var(--accent-cyan);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .settings-popup-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-popup-secondary {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--stroke-subtle);
+      color: var(--status-warning);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-popup-primary {
+      background: var(--accent-cyan);
+      border: none;
+      color: var(--text-on-accent);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .preview-footnote {
       width: 1024px;
       max-width: 100%;
@@ -1150,6 +1255,24 @@
           <div id="pickerList" class="picker-list"></div>
           <div class="dialog-footer">
             <button id="btnCancelPicker" class="btn-cancel" type="button">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== POPUP SIMULASI PENGATURAN KONEKTIVITAS ==================== -->
+      <div id="settingsPopupBackdrop" class="settings-popup-backdrop">
+        <div class="settings-popup-card">
+          <div class="settings-popup-head">
+            <div id="settingsPopupIcon" class="settings-popup-icon"></div>
+            <div>
+              <div id="settingsPopupTitle" class="settings-popup-title">Pengaturan Wi-Fi</div>
+              <div id="settingsPopupSub" class="settings-popup-sub">Simulasi Intent Android K2001N_NWD</div>
+            </div>
+          </div>
+          <div id="settingsPopupChain" class="settings-popup-chain"></div>
+          <div class="settings-popup-actions">
+            <button id="btnSimFallbackToast" class="btn-popup-secondary" type="button">Uji Toast Fallback</button>
+            <button id="btnCloseSettingsPopup" class="btn-popup-primary" type="button">Tutup</button>
           </div>
         </div>
       </div>
@@ -1426,15 +1549,69 @@
       document.getElementById("toggleDrawerBtn").textContent = "Buka App Drawer";
     }
 
-    // Top Quick Connectivity Bar clicks (Simulasi Android Settings Intents)
-    document.getElementById("btnQuickWifi").addEventListener("click", () => {
-      showToast("Membuka Pengaturan Wi-Fi (Settings.ACTION_WIFI_SETTINGS)");
+    // Top Quick Connectivity Bar clicks (Popup + Toast Simulasi Intent & Fallback K2001N_NWD)
+    const settingsPopupBackdrop = document.getElementById("settingsPopupBackdrop");
+    const settingsPopupIcon = document.getElementById("settingsPopupIcon");
+    const settingsPopupTitle = document.getElementById("settingsPopupTitle");
+    const settingsPopupSub = document.getElementById("settingsPopupSub");
+    const settingsPopupChain = document.getElementById("settingsPopupChain");
+    const btnSimFallbackToast = document.getElementById("btnSimFallbackToast");
+    let currentFallbackToastMsg = "";
+
+    const SETTINGS_POPUPS = {
+      wifi: {
+        title: "Pengaturan Wi-Fi",
+        sub: "Tombol Wi-Fi aktif — Membuka menu Wi-Fi Android",
+        grad: "var(--grad-wifi)",
+        svg: '<path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M2.8,9.2C7.8,4.6 16.2,4.6 21.2,9.2"/><path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M6.2,12.8C9.4,9.8 14.6,9.8 17.8,12.8"/><path fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" d="M9.5,16.1C10.9,14.8 13.1,14.8 14.5,16.1"/><circle cx="12" cy="19.6" r="1.4" fill="#FFFFFF"/>',
+        chainHtml: '1. Coba <code>Settings.ACTION_WIFI_SETTINGS</code><br/>2. Fallback <code>Settings.ACTION_WIRELESS_SETTINGS</code><br/>3. Jika gagal: tampilkan Toast singkat aman.',
+        toastOk: "Membuka Pengaturan Wi-Fi (ACTION_WIFI_SETTINGS)",
+        toastFallback: "Pengaturan Wi-Fi tidak ditemukan di perangkat ini"
+      },
+      bluetooth: {
+        title: "Pengaturan Bluetooth",
+        sub: "Tombol Bluetooth aktif — Membuka menu Bluetooth Android",
+        grad: "var(--grad-bt)",
+        svg: '<path fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M6.8,7.2L17.2,16.5L12,20.8V3.2L17.2,7.5L6.8,16.8"/>',
+        chainHtml: '1. Coba <code>Settings.ACTION_BLUETOOTH_SETTINGS</code><br/>2. Fallback <code>Settings.ACTION_SETTINGS</code><br/>3. Fallback paket NWD (<code>carsetting</code> / <code>setting</code>) atau Toast singkat.',
+        toastOk: "Membuka Pengaturan Bluetooth (ACTION_BLUETOOTH_SETTINGS)",
+        toastFallback: "Pengaturan Bluetooth tidak ditemukan di perangkat ini"
+      },
+      settings: {
+        title: "Pengaturan Sistem",
+        sub: "Tombol Pengaturan aktif — Membuka Pengaturan Android / NWD",
+        grad: "var(--grad-settings)",
+        svg: '<path fill="#FFFFFF" d="M19.43,12.98c0.04,-0.32 0.07,-0.64 0.07,-0.98s-0.03,-0.66 -0.07,-0.98l2.11,-1.65c0.19,-0.15 0.24,-0.42 0.12,-0.64l-2,-3.46c-0.12,-0.22 -0.39,-0.3 -0.61,-0.22l-2.49,1c-0.52,-0.4 -1.08,-0.73 -1.69,-0.98l-0.38,-2.65C14.46,2.18 14.25,2 14,2h-4c-0.25,0 -0.46,0.18 -0.49,0.42l-0.38,2.65c-0.61,0.25 -1.17,0.59 -1.69,0.98l-2.49,-1c-0.23,-0.09 -0.49,0 -0.61,0.22l-2,3.46c-0.13,0.22 -0.07,0.49 0.12,0.64l2.11,1.65c-0.04,0.32 -0.07,0.65 -0.07,0.98s0.03,0.66 0.07,0.98l-2.11,1.65c-0.19,0.15 -0.24,0.42 -0.12,0.64l2,3.46c0.12,0.22 0.39,0.3 0.61,0.22l2.49,-1c0.52,0.4 1.08,0.73 1.69,0.98l0.38,2.65c0.03,0.24 0.24,0.42 0.49,0.42h4c0.25,0 0.46,-0.18 0.49,-0.42l0.38,-2.65c0.61,-0.25 1.17,-0.59 1.69,-0.98l2.49,1c0.23,0.09 0.49,0 0.61,-0.22l2,-3.46c0.12,-0.22 0.07,-0.49 -0.12,-0.64l-2.11,-1.65zM12,15.5c-1.93,0 -3.5,-1.57 -3.5,-3.5s1.57,-3.5 3.5,-3.5 3.5,1.57 3.5,3.5 -1.57,3.5 -3.5,3.5z"/>',
+        chainHtml: '1. Coba <code>Settings.ACTION_SETTINGS</code><br/>2. Fallback <code>Settings.ACTION_DEVICE_INFO_SETTINGS</code><br/>3. Fallback cari paket NWD via PackageManager (<code>carsetting</code> / <code>setting</code>)<br/>4. Jika semua gagal: tampilkan Toast singkat.',
+        toastOk: "Membuka Pengaturan Sistem (ACTION_SETTINGS)",
+        toastFallback: "Aplikasi Pengaturan tidak ditemukan di perangkat ini"
+      }
+    };
+
+    function openSettingsPopup(key) {
+      const cfg = SETTINGS_POPUPS[key];
+      settingsPopupIcon.style.background = cfg.grad;
+      settingsPopupIcon.innerHTML = `<svg viewBox="0 0 24 24">${cfg.svg}</svg>`;
+      settingsPopupTitle.textContent = cfg.title;
+      settingsPopupSub.textContent = cfg.sub;
+      settingsPopupChain.innerHTML = cfg.chainHtml;
+      currentFallbackToastMsg = cfg.toastFallback;
+      settingsPopupBackdrop.classList.add("open");
+      showToast(cfg.toastOk);
+    }
+
+    document.getElementById("btnQuickWifi").addEventListener("click", () => openSettingsPopup("wifi"));
+    document.getElementById("btnQuickBluetooth").addEventListener("click", () => openSettingsPopup("bluetooth"));
+    document.getElementById("btnQuickSettings").addEventListener("click", () => openSettingsPopup("settings"));
+    document.getElementById("btnCloseSettingsPopup").addEventListener("click", () => {
+      settingsPopupBackdrop.classList.remove("open");
     });
-    document.getElementById("btnQuickBluetooth").addEventListener("click", () => {
-      showToast("Membuka Pengaturan Bluetooth (Settings.ACTION_BLUETOOTH_SETTINGS)");
+    settingsPopupBackdrop.addEventListener("click", (e) => {
+      if (e.target === settingsPopupBackdrop) settingsPopupBackdrop.classList.remove("open");
     });
-    document.getElementById("btnQuickSettings").addEventListener("click", () => {
-      showToast("Membuka Pengaturan Sistem (Settings.ACTION_SETTINGS)");
+    btnSimFallbackToast.addEventListener("click", () => {
+      settingsPopupBackdrop.classList.remove("open");
+      showToast(currentFallbackToastMsg);
     });
 
     speedSlider.addEventListener("input", (e) => updateSpeed(Number(e.target.value)));

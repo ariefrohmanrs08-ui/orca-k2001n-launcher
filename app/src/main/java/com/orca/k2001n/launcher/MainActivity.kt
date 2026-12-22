@@ -319,15 +319,19 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     }
 
     private fun setupListeners() {
-        // Top Quick Connectivity Bar (Wi-Fi, Bluetooth, Settings)
-        btnQuickWifi.setOnClickListener { openSystemSettings(Settings.ACTION_WIFI_SETTINGS) }
-        btnQuickBluetooth.setOnClickListener { openSystemSettings(Settings.ACTION_BLUETOOTH_SETTINGS) }
-        btnQuickSettings.setOnClickListener { openSystemSettings(Settings.ACTION_SETTINGS) }
+        // Top Quick Connectivity Bar (Wi-Fi, Bluetooth, Settings) dengan fallback khusus K2001N_NWD
+        btnQuickWifi.setOnClickListener { openWifiSettings() }
+        btnQuickBluetooth.setOnClickListener { openBluetoothSettings() }
+        btnQuickSettings.setOnClickListener { openGeneralSettings() }
 
         cardSpeedometer.setOnClickListener {
             when (currentGpsState) {
                 SpeedometerManager.GpsState.PERMISSION_NEEDED -> requestLocationPermissions()
-                SpeedometerManager.GpsState.GPS_DISABLED -> openSystemSettings(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                SpeedometerManager.GpsState.GPS_DISABLED -> {
+                    if (!tryLaunchSettingsIntent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) {
+                        openGeneralSettings()
+                    }
+                }
                 else -> {
                     speedometerManager.stop()
                     speedometerManager.start()
@@ -760,23 +764,104 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         )
     }
 
-    private fun openSystemSettings(action: String) {
+    private fun openWifiSettings() {
+        if (tryLaunchSettingsIntent(Settings.ACTION_WIFI_SETTINGS)) return
+        if (tryLaunchSettingsIntent(Settings.ACTION_WIRELESS_SETTINGS)) return
+        Toast.makeText(this, R.string.settings_wifi_unavailable, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun openBluetoothSettings() {
+        if (tryLaunchSettingsIntent(Settings.ACTION_BLUETOOTH_SETTINGS)) return
+        if (tryLaunchSettingsIntent(Settings.ACTION_SETTINGS)) return
+        if (tryLaunchNwdSettingsPackage()) return
+        Toast.makeText(this, R.string.settings_bluetooth_unavailable, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun openGeneralSettings() {
+        if (tryLaunchSettingsIntent(Settings.ACTION_SETTINGS)) return
+        if (tryLaunchSettingsIntent(Settings.ACTION_DEVICE_INFO_SETTINGS)) return
+        if (tryLaunchNwdSettingsPackage()) return
+        Toast.makeText(this, R.string.settings_general_unavailable, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun tryLaunchSettingsIntent(action: String): Boolean {
         val intent = Intent(action).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        try {
+        return try {
             startActivity(intent)
+            true
         } catch (_: Exception) {
-            // Fallback ke pengaturan umum jika ROM head unit tidak menyediakan sub-menu spesifik
-            if (action != Settings.ACTION_SETTINGS) {
+            false
+        }
+    }
+
+    /**
+     * Fallback khusus head unit K2001N_NWD (Allwinner T3):
+     * Mencari paket pengaturan bawaan NWD melalui PackageManager yang mengandung
+     * kata "carsetting" atau "setting" jika Intent Settings standar Android tidak merespons.
+     */
+    private fun tryLaunchNwdSettingsPackage(): Boolean {
+        val pm = packageManager
+
+        // 1. Cek aplikasi launcher yang sudah dimuat (prioritaskan "carsetting", lalu "setting")
+        val cachedCandidates = installedApps.filter { app ->
+            val hay = "${app.packageName.lowercase(Locale.US)} ${app.label.lowercase(Locale.US)}"
+            hay.contains("carsetting") || hay.contains("setting")
+        }.sortedByDescending { app ->
+            val pkg = app.packageName.lowercase(Locale.US)
+            when {
+                pkg.contains("carsetting") -> 3
+                pkg == "com.android.settings" -> 2
+                else -> 1
+            }
+        }
+
+        for (candidate in cachedCandidates) {
+            val componentIntent = Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_LAUNCHER)
+                component = ComponentName(candidate.packageName, candidate.activityName)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+            }
+            try {
+                startActivity(componentIntent)
+                return true
+            } catch (_: Exception) {
+                if (launchPackage(candidate.packageName)) return true
+            }
+        }
+
+        // 2. Jika daftar launcher belum selesai dimuat atau aplikasi tidak punya CATEGORY_LAUNCHER,
+        // pindai seluruh paket terinstal dari PackageManager.
+        return try {
+            val packages = pm.getInstalledApplications(0)
+                .filter { info ->
+                    val pkg = info.packageName.lowercase(Locale.US)
+                    pkg != packageName.lowercase(Locale.US) &&
+                        (pkg.contains("carsetting") || pkg.contains("setting"))
+                }
+                .sortedByDescending { info ->
+                    val pkg = info.packageName.lowercase(Locale.US)
+                    when {
+                        pkg.contains("carsetting") -> 3
+                        pkg == "com.android.settings" -> 2
+                        else -> 1
+                    }
+                }
+
+            for (appInfo in packages) {
+                val launchIntent = pm.getLaunchIntentForPackage(appInfo.packageName) ?: continue
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 try {
-                    startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    return
+                    startActivity(launchIntent)
+                    return true
                 } catch (_: Exception) {
-                    // Lanjut ke pesan Toast
+                    // Lanjut ke kandidat berikutnya
                 }
             }
-            Toast.makeText(this, R.string.settings_intent_unavailable, Toast.LENGTH_SHORT).show()
+            false
+        } catch (_: Exception) {
+            false
         }
     }
 

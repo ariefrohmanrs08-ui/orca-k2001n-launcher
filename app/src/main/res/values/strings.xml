@@ -8,7 +8,9 @@
     <string name="quick_wifi">Wi-Fi</string>
     <string name="quick_bluetooth">Bluetooth</string>
     <string name="quick_settings">Pengaturan</string>
-    <string name="settings_intent_unavailable">Menu pengaturan ini tidak tersedia di sistem</string>
+    <string name="settings_wifi_unavailable">Pengaturan Wi-Fi tidak ditemukan di perangkat ini</string>
+    <string name="settings_bluetooth_unavailable">Pengaturan Bluetooth tidak ditemukan di perangkat ini</string>
+    <string name="settings_general_unavailable">Aplikasi Pengaturan tidak ditemukan di perangkat ini</string>
 
     <!-- Speedometer / GPS -->
     <string name="unit_kmh">km/jam</string>
