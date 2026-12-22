@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Izin Lokasi GPS (Speedometer) dan Internet -->
+    <!-- Izin Lokasi GPS (Speedometer) dan Internet.
+         Sengaja TIDAK meminta SYSTEM_ALERT_WINDOW agar layanan sistem/MCU kamera mundur (Reverse Camera)
+         K2001N_NWD langsung mengambil alih layar saat transmisi masuk ke posisi R tanpa terhalang overlay. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- YouTube Music signature white ring + centered play triangle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,3.2A8.8,8.8 0 1,0 12,20.8A8.8,8.8 0 1,0 12,3.2Z"
+        android:strokeWidth="1.9"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.1,8.7c0,-0.62 0.67,-1 1.2,-0.68l5.2,3.3c0.48,0.3 0.48,1.06 0,1.36l-5.2,3.3c-0.53,0.32 -1.2,-0.06 -1.2,-0.68V8.7z" />
+</vector>

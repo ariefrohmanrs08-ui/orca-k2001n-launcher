@@ -23,7 +23,8 @@
       --grad-dsp: linear-gradient(135deg, #5B6B82, #2B3442);
       --grad-phone: linear-gradient(135deg, #5EF277, #20C445);
       --grad-files: linear-gradient(135deg, #4DC3FF, #007AFF);
-      --grad-music: linear-gradient(135deg, #FF4D6D, #FA233B);
+      --grad-ytmusic: linear-gradient(135deg, #FF2E2E, #CC0000);
+      --grad-music: linear-gradient(135deg, #FF3B30, #CC0000);
       --grad-wifi: linear-gradient(135deg, #38B6FF, #007AFF);
       --grad-bt: linear-gradient(135deg, #2D8CFF, #0055D4);
       --grad-settings: linear-gradient(135deg, #7A7A80, #48484D);
@@ -1059,15 +1060,16 @@
           <!-- KOLOM KANAN (60%) -->
           <div class="col-right">
 
-            <!-- Widget Kontrol Musik Gaya Apple Music / CarPlay -->
+            <!-- Widget Kontrol Musik Gaya Apple CarPlay (YouTube Music & Media) -->
             <div class="card-media">
               <div class="media-header">
                 <span class="media-squircle-badge">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#FFFFFF" d="M18,3.8L9,5.7c-0.55,0.12 -0.95,0.61 -0.95,1.17v8.76c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V9.85l7.5,-1.58v5.56c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V4.95c0,-0.74 -0.68,-1.3 -1.45,-1.15z"/>
+                    <circle cx="12" cy="12" r="8.8" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+                    <path fill="#FFFFFF" d="M10.1,8.7c0,-0.62 0.67,-1 1.2,-0.68l5.2,3.3c0.48,0.3 0.48,1.06 0,1.36l-5.2,3.3c-0.53,0.32 -1.2,-0.06 -1.2,-0.68V8.7z"/>
                   </svg>
                 </span>
-                <span class="section-label">PEMUTAR MEDIA</span>
+                <span class="section-label">YOUTUBE MUSIC &amp; MEDIA</span>
                 <button id="tvMediaAccessBadge" class="media-access-badge" type="button" style="display: none;">
                   Aktifkan Info
                 </button>
@@ -1075,7 +1077,7 @@
 
               <div class="media-info">
                 <div id="tvTrackTitle" class="tv-track-title">Separuh Nafas — Dewa 19</div>
-                <div id="tvTrackArtist" class="tv-track-artist">Dewa 19 • Spotify</div>
+                <div id="tvTrackArtist" class="tv-track-artist">Dewa 19 • YouTube Music</div>
               </div>
 
               <div class="media-controls">
@@ -1187,6 +1189,12 @@
         svg: '<path fill="#FFFFFF" d="M6.62,10.79a15.05,15.05 0 0,0 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1C10.61,21 3,13.39 3,4c0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z"/>'
       },
       {
+        label: "YouTube Music",
+        pkg: "com.google.android.apps.youtube.music",
+        grad: "linear-gradient(135deg, #FF2E2E, #CC0000)",
+        svg: '<circle cx="12" cy="12" r="8.8" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path fill="#FFFFFF" d="M10.1,8.7c0,-0.62 0.67,-1 1.2,-0.68l5.2,3.3c0.48,0.3 0.48,1.06 0,1.36l-5.2,3.3c-0.53,0.32 -1.2,-0.06 -1.2,-0.68V8.7z"/>'
+      },
+      {
         label: "File Manager",
         pkg: "com.nwd.filemanager",
         grad: "linear-gradient(135deg, #4DC3FF, #007AFF)",
@@ -1199,10 +1207,10 @@
         svg: '<path fill="#FFFFFF" d="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zm0,9.5a2.5,2.5 0 1,1 0,-5 2.5,2.5 0 0,1 0,5z"/>'
       },
       {
-        label: "Spotify",
-        pkg: "com.spotify.music",
-        grad: "linear-gradient(135deg, #2EE66E, #169C46)",
-        svg: '<path fill="#FFFFFF" d="M18,3.8L9,5.7c-0.55,0.12 -0.95,0.61 -0.95,1.17v8.76c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V9.85l7.5,-1.58v5.56c-0.5,-0.22 -1.07,-0.32 -1.68,-0.23 -1.36,0.2 -2.37,1.38 -2.37,2.75 0,1.55 1.32,2.79 2.9,2.67 1.48,-0.11 2.6,-1.41 2.6,-2.9V4.95c0,-0.74 -0.68,-1.3 -1.45,-1.15z"/>'
+        label: "AV-IN / Camera",
+        pkg: "com.nwd.camera",
+        grad: "linear-gradient(135deg, #3A3A3C, #1C1C1E)",
+        svg: '<path fill="#FFFFFF" d="M12,15.2A3.2,3.2 0 1,0 12,8.8A3.2,3.2 0 1,0 12,15.2ZM9,2L7.17,4H4c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zm3,15c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5z"/>'
       },
       {
         label: "Car Settings",
@@ -1231,12 +1239,12 @@
     ];
 
     const TRACKS = [
-      { title: "Separuh Nafas — Dewa 19", artist: "Dewa 19 • Spotify" },
-      { title: "Kangen — Dewa 19", artist: "Dewa 19 • Spotify" },
+      { title: "Separuh Nafas — Dewa 19", artist: "Dewa 19 • YouTube Music" },
+      { title: "Kangen — Dewa 19", artist: "Dewa 19 • YouTube Music" },
       { title: "Dan — Sheila On 7", artist: "Sheila On 7 • YouTube Music" }
     ];
 
-    let dockSlots = ["com.nwd.radio", "com.nwd.dsp", "com.nwd.bluetooth", "com.nwd.filemanager"];
+    let dockSlots = ["com.nwd.radio", "com.nwd.dsp", "com.nwd.bluetooth", "com.google.android.apps.youtube.music"];
     let mediaActiveMode = true;
     let isPlaying = true;
     let trackIdx = 0;
@@ -1301,8 +1309,8 @@
         tvTrackArtist.textContent = t.artist;
         tvMediaAccessBadge.style.display = "none";
       } else {
-        tvTrackTitle.textContent = "Pemutar Media";
-        tvTrackArtist.textContent = "Mode tombol media • Ketuk untuk aktifkan judul lagu";
+        tvTrackTitle.textContent = "YouTube Music";
+        tvTrackArtist.textContent = "YouTube Music / Media • Ketuk untuk aktifkan judul lagu";
         tvMediaAccessBadge.style.display = "inline-block";
       }
       iconPlayPause.innerHTML = isPlaying

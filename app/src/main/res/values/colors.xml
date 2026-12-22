@@ -22,8 +22,10 @@
     <color name="ios_phone_end">#20C445</color>
     <color name="ios_files_start">#4DC3FF</color>
     <color name="ios_files_end">#007AFF</color>
-    <color name="ios_music_start">#FF4D6D</color>
-    <color name="ios_music_end">#FA233B</color>
+    <color name="ios_ytmusic_start">#FF2E2E</color>
+    <color name="ios_ytmusic_end">#CC0000</color>
+    <color name="ios_music_start">#FF3B30</color>
+    <color name="ios_music_end">#CC0000</color>
     <color name="ios_wifi_start">#38B6FF</color>
     <color name="ios_wifi_end">#007AFF</color>
     <color name="ios_bt_start">#2D8CFF</color>

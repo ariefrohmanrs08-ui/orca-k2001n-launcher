@@ -20,11 +20,11 @@
     <string name="gps_status_unavailable">Sensor GPS tidak tersedia</string>
 
     <!-- Media Widget -->
-    <string name="media_widget_label">PEMUTAR MEDIA</string>
-    <string name="media_default_title">Pemutar Media</string>
-    <string name="media_no_active_title">Tidak Ada Media Aktif</string>
-    <string name="media_no_active_subtitle">Putar musik dari aplikasi favorit Anda</string>
-    <string name="media_fallback_subtitle">Mode tombol media • Ketuk untuk aktifkan judul lagu</string>
+    <string name="media_widget_label">YOUTUBE MUSIC &amp; MEDIA</string>
+    <string name="media_default_title">YouTube Music</string>
+    <string name="media_no_active_title">YouTube Music</string>
+    <string name="media_no_active_subtitle">Putar lagu di YouTube Music atau pemutar bawaan</string>
+    <string name="media_fallback_subtitle">YouTube Music / Media • Ketuk untuk aktifkan judul lagu</string>
     <string name="media_enable_access_btn">Aktifkan Info</string>
     <string name="media_settings_unavailable">Pengaturan Akses Notifikasi tidak tersedia di sistem ini</string>
     <string name="cd_previous">Lagu sebelumnya</string>
@@ -37,11 +37,13 @@
     <string name="dock_preset_radio">Radio FM</string>
     <string name="dock_preset_dsp">DSP</string>
     <string name="dock_preset_phone">BT Phone</string>
+    <string name="dock_preset_ytmusic">YouTube Music</string>
     <string name="dock_preset_files">File Manager</string>
     <string name="dock_empty_slot">Pilih App</string>
     <string name="dock_slot_title">Pilih Aplikasi untuk Slot %1$d</string>
     <string name="dock_clear_slot">Kosongkan Slot Ini</string>
     <string name="dock_app_not_found">Aplikasi tidak ditemukan. Pilih ulang pintasan.</string>
+    <string name="dock_ytmusic_not_installed">YouTube Music belum terinstal di head unit. Tekan lama untuk memilih aplikasi lain.</string>
     <string name="dock_app_pinned">%1$s dipasang di Slot %2$d</string>
     <string name="dock_slot_cleared">Slot %1$d dikembalikan ke default</string>
 

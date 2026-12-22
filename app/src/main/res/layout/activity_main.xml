@@ -665,7 +665,7 @@
                                 android:textStyle="bold" />
                         </LinearLayout>
 
-                        <!-- Slot 4 (Preset: File Manager) -->
+                        <!-- Slot 4 (Preset: YouTube Music) -->
                         <LinearLayout
                             android:id="@+id/dockSlot3"
                             android:layout_width="0dp"
@@ -683,16 +683,16 @@
                                 android:id="@+id/dockIconWrap3"
                                 android:layout_width="56dp"
                                 android:layout_height="56dp"
-                                android:background="@drawable/bg_squircle_files">
+                                android:background="@drawable/bg_squircle_ytmusic">
 
                                 <ImageView
                                     android:id="@+id/ivDockIcon3"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:contentDescription="@null"
-                                    android:padding="12dp"
+                                    android:padding="11dp"
                                     android:scaleType="fitCenter"
-                                    android:src="@drawable/ic_ios_files" />
+                                    android:src="@drawable/ic_ios_ytmusic" />
                             </FrameLayout>
 
                             <TextView
@@ -703,7 +703,7 @@
                                 android:ellipsize="end"
                                 android:gravity="center"
                                 android:maxLines="2"
-                                android:text="@string/dock_preset_files"
+                                android:text="@string/dock_preset_ytmusic"
                                 android:textColor="@color/text_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />

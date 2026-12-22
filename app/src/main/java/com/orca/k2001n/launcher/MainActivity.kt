@@ -45,7 +45,8 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     private data class DockPreset(
         val labelRes: Int,
         val bgRes: Int,
-        val iconRes: Int
+        val iconRes: Int,
+        val defaultPackageName: String? = null
     )
 
     // Top Quick Connectivity Bar views
@@ -107,7 +108,18 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         DockPreset(R.string.dock_preset_radio, R.drawable.bg_squircle_radio, R.drawable.ic_ios_radio),
         DockPreset(R.string.dock_preset_dsp, R.drawable.bg_squircle_dsp, R.drawable.ic_ios_dsp),
         DockPreset(R.string.dock_preset_phone, R.drawable.bg_squircle_phone, R.drawable.ic_ios_phone),
-        DockPreset(R.string.dock_preset_files, R.drawable.bg_squircle_files, R.drawable.ic_ios_files)
+        DockPreset(
+            R.string.dock_preset_ytmusic,
+            R.drawable.bg_squircle_ytmusic,
+            R.drawable.ic_ios_ytmusic,
+            YOUTUBE_MUSIC_PACKAGE
+        )
+    )
+
+    private val fileManagerPreset = DockPreset(
+        R.string.dock_preset_files,
+        R.drawable.bg_squircle_files,
+        R.drawable.ic_ios_files
     )
 
     private val clockRunnable = object : Runnable {
@@ -338,6 +350,8 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
                 val activePkg = mediaControlHelper.getActiveMediaPackage()
                 if (!activePkg.isNullOrBlank()) {
                     launchPackage(activePkg)
+                } else if (!launchPackage(YOUTUBE_MUSIC_PACKAGE)) {
+                    Toast.makeText(this, R.string.dock_ytmusic_not_installed, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -345,11 +359,31 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         for (slotIndex in 0 until DockPreferences.SLOT_COUNT) {
             dockSlotContainers[slotIndex].setOnClickListener {
                 val savedPackage = dockPreferences.getPackageName(slotIndex)
-                if (savedPackage == null) {
-                    showAppPickerDialog(slotIndex)
-                } else if (!launchPackage(savedPackage)) {
-                    Toast.makeText(this, R.string.dock_app_not_found, Toast.LENGTH_SHORT).show()
-                    showAppPickerDialog(slotIndex)
+                val presetPkg = dockPresets[slotIndex].defaultPackageName
+                when {
+                    savedPackage != null -> {
+                        if (!launchPackage(savedPackage)) {
+                            val msgRes = if (savedPackage == YOUTUBE_MUSIC_PACKAGE) {
+                                R.string.dock_ytmusic_not_installed
+                            } else {
+                                R.string.dock_app_not_found
+                            }
+                            Toast.makeText(this, msgRes, Toast.LENGTH_SHORT).show()
+                            if (savedPackage != YOUTUBE_MUSIC_PACKAGE) {
+                                showAppPickerDialog(slotIndex)
+                            }
+                        }
+                    }
+                    presetPkg != null -> {
+                        if (!launchPackage(presetPkg)) {
+                            Toast.makeText(
+                                this,
+                                R.string.dock_ytmusic_not_installed,
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                    else -> showAppPickerDialog(slotIndex)
                 }
             }
 
@@ -453,6 +487,8 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
             tvDrawerLoading.visibility = View.VISIBLE
         }
 
+        // Muat seluruh aplikasi yang memiliki launcher activity (termasuk aplikasi bawaan NWD
+        // seperti Radio, DSP, Camera, AV-IN, dan Reverse) tanpa memfilter paket sistem.
         appLoaderExecutor.execute {
             val pm = packageManager
             val queryIntent = Intent(Intent.ACTION_MAIN, null).apply {
@@ -561,16 +597,22 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
         iconView.setPadding(vectorPadPx, vectorPadPx, vectorPadPx, vectorPadPx)
         iconView.setImageResource(preset.iconRes)
         labelView.setText(preset.labelRes)
-        labelView.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+        labelView.setTextColor(
+            ContextCompat.getColor(
+                this,
+                if (preset.defaultPackageName != null) R.color.text_primary else R.color.text_secondary
+            )
+        )
     }
 
     private fun matchAppleStylePreset(packageName: String, label: String): DockPreset? {
         val hay = "${packageName.lowercase(Locale.US)} ${label.lowercase(Locale.US)}"
         return when {
+            packageName == YOUTUBE_MUSIC_PACKAGE || hay.contains("youtube music") || hay.contains("yt music") -> dockPresets[3]
             hay.contains("radio") || hay.contains("fm") -> dockPresets[0]
             hay.contains("dsp") || hay.contains("equalizer") || hay.contains("eq") -> dockPresets[1]
             hay.contains("phone") || hay.contains("dialer") || hay.contains("bluetooth") || hay.contains("btcall") -> dockPresets[2]
-            hay.contains("file") || hay.contains("explorer") || hay.contains("documentsui") -> dockPresets[3]
+            hay.contains("file") || hay.contains("explorer") || hay.contains("documentsui") -> fileManagerPreset
             else -> null
         }
     }
@@ -743,6 +785,7 @@ class MainActivity : AppCompatActivity(), SpeedometerManager.Callback {
     companion object {
         private const val REQ_LOCATION_PERMISSION = 1001
         private const val APP_DRAWER_COLUMNS = 5
+        private const val YOUTUBE_MUSIC_PACKAGE = "com.google.android.apps.youtube.music"
 
         private val DAYS_ID = arrayOf(
             "Minggu",
